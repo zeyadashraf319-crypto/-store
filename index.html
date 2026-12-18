@@ -1,0 +1,617 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#111111">
+<title>MODA STORE | عالم الأناقة</title>
+<meta name="description" content="MODA STORE - اكتشف أحدث صيحات الموضة والملابس في مصر">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+<style>
+:root{
+ --bg:#f7f6f2;
+ --white:#fff;
+ --dark:#151515;
+ --gold:#b89b62;
+ --gold2:#d4bd8b;
+ --muted:#888;
+ --line:#e9e7e1;
+ --red:#b83e3e;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Cairo',sans-serif;background:var(--bg);color:var(--dark)}
+button,input,select,textarea{font-family:inherit}
+button{cursor:pointer}
+a{text-decoration:none;color:inherit}
+.topbar{background:#111;color:white;text-align:center;padding:9px;font-size:12px}
+.topbar span{color:var(--gold2)}
+header{
+ position:sticky;top:0;z-index:50;background:#fff;
+ box-shadow:0 2px 15px #00000008;
+}
+.head{max-width:1250px;margin:auto;padding:15px 20px;display:flex;align-items:center;justify-content:space-between;gap:15px}
+.logo{font-size:27px;font-weight:900;letter-spacing:2px}
+.logo span{color:var(--gold)}
+.head-actions{display:flex;align-items:center;gap:10px}
+.icon-btn{border:1px solid var(--line);background:white;border-radius:50%;width:42px;height:42px;font-size:19px;position:relative}
+.count{position:absolute;top:-5px;right:-5px;background:var(--gold);color:#fff;border-radius:50%;font-size:10px;width:18px;height:18px;display:grid;place-items:center}
+.searchbox{display:flex;align-items:center;border:1px solid var(--line);border-radius:30px;padding:0 15px;max-width:340px;width:100%;height:43px}
+.searchbox input{border:0;outline:0;width:100%;background:transparent}
+nav{border-top:1px solid #eee}
+.navinner{max-width:1250px;margin:auto;padding:0 20px;display:flex;align-items:center;gap:27px;overflow-x:auto;white-space:nowrap}
+.navinner a{padding:12px 0;font-size:13px;color:#555}
+.navinner a:hover{color:var(--gold)}
+.hero{max-width:1250px;margin:25px auto;padding:0 20px}
+.hero-box{
+ min-height:390px;border-radius:18px;overflow:hidden;
+ background:linear-gradient(90deg,#111c 0%,#1118 45%,transparent 100%),url('https://images.unsplash.com/photo-1483985988355-763728e1935b?w=1500') center/cover;
+ color:white;display:flex;align-items:center;padding:45px 7%;
+}
+.hero-content{max-width:490px}
+.eyebrow{color:var(--gold2);font-size:13px;letter-spacing:2px;font-weight:bold}
+.hero h1{font-size:clamp(32px,5vw,56px);line-height:1.35;margin:12px 0}
+.hero p{color:#ddd;line-height:2;font-size:14px}
+.btn{border:0;background:var(--dark);color:white;padding:12px 25px;border-radius:5px;font-weight:700;transition:.2s}
+.btn:hover{background:var(--gold);transform:translateY(-2px)}
+.btn-gold{background:var(--gold);color:white}
+.hero .btn{margin-top:23px;background:var(--gold)}
+.features{max-width:1200px;margin:30px auto;padding:0 20px;display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.feature{background:#fff;border:1px solid var(--line);padding:17px 10px;text-align:center;border-radius:9px}
+.feature b{display:block;font-size:13px;margin:6px 0}
+.feature small{color:var(--muted);font-size:11px}
+.section{max-width:1250px;margin:55px auto;padding:0 20px}
+.section-title{text-align:center;margin-bottom:27px}
+.section-title small{color:var(--gold);font-weight:bold;letter-spacing:2px}
+.section-title h2{font-size:27px;margin:5px 0}
+.section-title p{font-size:12px;color:var(--muted)}
+.categories{display:grid;grid-template-columns:repeat(6,1fr);gap:13px}
+.cat{
+ border:0;background:#fff;border-radius:10px;overflow:hidden;
+ text-align:center;transition:.25s;padding-bottom:12px;
+}
+.cat img{width:100%;height:130px;object-fit:cover;display:block}
+.cat b{display:block;padding-top:10px;font-size:13px}
+.cat:hover{transform:translateY(-5px);box-shadow:0 8px 25px #0001}
+.shop-toolbar{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:20px}
+.filters{display:flex;gap:8px;flex-wrap:wrap}
+.filter{
+ background:white;border:1px solid var(--line);padding:8px 15px;
+ border-radius:30px;font-size:12px;color:#555
+}
+.filter.active,.filter:hover{background:#171717;color:#fff}
+.sort{padding:9px 12px;border:1px solid var(--line);background:white;border-radius:5px}
+.products{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.product{background:white;border-radius:9px;overflow:hidden;position:relative;transition:.2s}
+.product:hover{transform:translateY(-4px);box-shadow:0 10px 30px #0000000b}
+.product-img{height:270px;position:relative;overflow:hidden;background:#eee}
+.product-img img{width:100%;height:100%;object-fit:cover;transition:.4s}
+.product:hover .product-img img{transform:scale(1.06)}
+.tag{position:absolute;top:12px;right:12px;background:#171717;color:#fff;padding:5px 10px;font-size:10px;border-radius:3px}
+.heart{position:absolute;left:12px;top:12px;border:0;background:#fff;border-radius:50%;width:35px;height:35px;font-size:18px}
+.heart.active{color:#d33}
+.product-info{padding:14px}
+.product-info small{color:var(--muted);font-size:11px}
+.product-info h3{font-size:14px;margin:5px 0}
+.price{font-weight:800;font-size:15px}
+.old-price{text-decoration:line-through;color:#aaa;font-size:11px;margin-right:7px}
+.add-btn{width:100%;margin-top:12px;border:1px solid #222;background:white;padding:9px;border-radius:4px;font-size:12px;font-weight:bold}
+.add-btn:hover{background:#171717;color:#fff}
+.no-results{grid-column:1/-1;text-align:center;padding:50px;color:#777}
+.banner{max-width:1210px;margin:60px auto;padding:0 20px}
+.banner-box{background:#171717;color:white;padding:45px 30px;border-radius:12px;text-align:center}
+.banner-box h2{font-size:30px}
+.banner-box p{color:#ccc;margin:8px 0 20px;font-size:13px}
+.benefits{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}
+.benefit{background:white;border:1px solid var(--line);padding:25px;text-align:center;border-radius:8px}
+.benefit strong{display:block;margin:8px}
+footer{background:#151515;color:white;margin-top:60px;padding:45px 20px 20px}
+.footer-grid{max-width:1200px;margin:auto;display:grid;grid-template-columns:2fr 1fr 1fr;gap:35px}
+footer h3{margin-bottom:15px;color:var(--gold2)}
+footer p,footer a{font-size:12px;color:#bbb;line-height:2.5;display:block}
+.footer-bottom{text-align:center;border-top:1px solid #333;margin-top:30px;padding-top:18px;color:#888;font-size:11px}
+.overlay{position:fixed;inset:0;background:#0008;z-index:100;display:none}
+.overlay.show{display:block}
+.drawer{position:fixed;top:0;bottom:0;right:0;width:min(440px,100%);background:white;z-index:101;transform:translateX(110%);transition:.3s;overflow-y:auto;padding:22px}
+.drawer.show{transform:translateX(0)}
+.drawer-head{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--line);padding-bottom:15px;margin-bottom:18px}
+.close{border:0;background:#eee;width:35px;height:35px;border-radius:50%;font-size:18px}
+.cart-item{display:flex;gap:12px;border-bottom:1px solid var(--line);padding:13px 0}
+.cart-item img{width:80px;height:95px;object-fit:cover;border-radius:5px}
+.cart-details{flex:1}
+.cart-details h4{font-size:13px}
+.cart-details p{font-size:11px;color:#888;margin:5px 0}
+.qty{display:flex;align-items:center;gap:10px;margin-top:8px}
+.qty button{border:1px solid #ddd;background:white;width:25px;height:25px}
+.remove{color:#b44;border:0;background:none;font-size:11px;margin-top:5px}
+.cart-summary{padding-top:18px}
+.summary-line{display:flex;justify-content:space-between;margin:10px 0;font-size:13px}
+.summary-line.total{font-size:18px;font-weight:900;border-top:1px solid #ddd;padding-top:14px}
+.full{width:100%;margin-top:15px}
+.empty{text-align:center;color:#999;padding:55px 10px}
+.modal{position:fixed;inset:0;z-index:120;background:#0009;display:none;align-items:center;justify-content:center;padding:15px}
+.modal.show{display:flex}
+.modal-box{background:white;width:min(700px,100%);max-height:92vh;overflow:auto;border-radius:12px;padding:23px;position:relative}
+.modal-close{position:absolute;left:15px;top:15px}
+.quick-layout{display:grid;grid-template-columns:1fr 1fr;gap:25px}
+.quick-layout img{width:100%;height:350px;object-fit:cover;border-radius:8px}
+.quick-layout h2{font-size:21px;margin:10px 0}
+.quick-layout p{font-size:13px;color:#777;line-height:2}
+.field{margin:13px 0}
+.field label{display:block;font-size:12px;font-weight:bold;margin-bottom:6px}
+.field input,.field select,.field textarea{width:100%;padding:12px;border:1px solid #ddd;border-radius:5px;outline-color:var(--gold);background:white}
+.checkout-grid{display:grid;grid-template-columns:1fr 1fr;gap:0 12px}
+.checkout-grid .wide{grid-column:1/-1}
+.color-options,.size-options{display:flex;gap:8px;flex-wrap:wrap}
+.option{border:1px solid #ddd;background:white;padding:8px 13px;border-radius:4px;font-size:12px}
+.option.selected{border:2px solid var(--gold);background:#f9f5eb}
+.whatsapp-float{position:fixed;bottom:20px;left:20px;background:#168b53;color:white;width:55px;height:55px;border-radius:50%;display:grid;place-items:center;font-size:25px;z-index:60;box-shadow:0 5px 20px #0002}
+.toast{position:fixed;bottom:25px;right:50%;transform:translate(50%,100px);background:#171717;color:white;padding:12px 22px;border-radius:6px;z-index:200;font-size:13px;transition:.3s}
+.toast.show{transform:translate(50%,0)}
+@media(max-width:900px){
+ .products{grid-template-columns:repeat(3,1fr)}
+ .categories{grid-template-columns:repeat(3,1fr)}
+ .product-img{height:230px}
+}
+@media(max-width:600px){
+ .head{padding:12px}
+ .logo{font-size:21px}
+ .searchbox{order:3;max-width:none;flex-basis:100%}
+ .head{flex-wrap:wrap}
+ .head-actions{margin-right:auto}
+ .hero-box{min-height:330px;padding:25px}
+ .features{grid-template-columns:repeat(2,1fr)}
+ .products{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+ .product-img{height:205px}
+ .product-info{padding:10px}
+ .product-info h3{font-size:12px}
+ .categories{gap:8px}
+ .cat img{height:105px}
+ .cat b{font-size:11px}
+ .benefits{grid-template-columns:1fr}
+ .footer-grid{grid-template-columns:1fr 1fr}
+ .footer-grid>div:first-child{grid-column:1/-1}
+ .quick-layout{grid-template-columns:1fr}
+ .quick-layout img{height:250px}
+ .checkout-grid{grid-template-columns:1fr}
+ .checkout-grid .wide{grid-column:auto}
+}
+</style>
+</head>
+
+<body>
+<div class="topbar">✨ عروض MODA STORE مستمرة | <span>تسوق أحدث صيحات الموضة</span></div>
+
+<header>
+ <div class="head">
+  <a class="logo" href="#">MODA<span>.</span></a>
+  <div class="searchbox">
+   <span>⌕</span>
+   <input id="search" placeholder="ابحث عن منتج أو نوع ملابس...">
+  </div>
+  <div class="head-actions">
+   <button class="icon-btn" onclick="showFavorites()" title="المفضلة">♡</button>
+   <button class="icon-btn" onclick="openCart()" title="السلة">🛍<span class="count" id="cartCount">0</span></button>
+  </div>
+ </div>
+ <nav><div class="navinner">
+  <a href="#">الرئيسية</a>
+  <a href="#categories">الأقسام</a>
+  <a href="#shop">تسوق الآن</a>
+  <a href="#offers">العروض</a>
+  <a href="#benefits">مميزاتنا</a>
+  <a href="#footer">تواصل معنا</a>
+ </div></nav>
+</header>
+
+<section class="hero">
+ <div class="hero-box">
+  <div class="hero-content">
+   <div class="eyebrow">NEW COLLECTION 2026</div>
+   <h1>أناقتك تبدأ<br>من اختيارك</h1>
+   <p>اكتشف مجموعة مميزة من أحدث الملابس والأزياء. اختار ستايلك وخلي إطلالتك تتكلم عنك.</p>
+   <button class="btn" onclick="document.getElementById('shop').scrollIntoView({behavior:'smooth'})">اكتشف المجموعة ←</button>
+  </div>
+ </div>
+</section>
+
+<section class="features">
+ <div class="feature"><span>🚚</span><b>توصيل لجميع المحافظات</b><small>اطلب من أي مكان في مصر</small></div>
+ <div class="feature"><span>💳</span><b>دفع عند الاستلام</b><small>ادفع بعد وصول طلبك</small></div>
+ <div class="feature"><span>↩️</span><b>استبدال سهل</b><small>وفق سياسة المتجر</small></div>
+ <div class="feature"><span>🔒</span><b>تسوق بأمان</b><small>بيانات طلبك محفوظة في رسالتك</small></div>
+</section>
+
+<section class="section" id="categories">
+ <div class="section-title">
+  <small>EXPLORE CATEGORIES</small>
+  <h2>تسوق حسب القسم</h2>
+  <p>اختار القسم المفضل عندك</p>
+ </div>
+ <div class="categories">
+  <button class="cat" onclick="setCategory('رجالي')"><img src="https://images.unsplash.com/photo-1516257984-b1b4d707412e?w=400"><b>ملابس رجالي</b></button>
+  <button class="cat" onclick="setCategory('حريمي')"><img src="https://images.unsplash.com/photo-1483985988355-763728e1935b?w=400"><b>ملابس حريمي</b></button>
+  <button class="cat" onclick="setCategory('أطفال')"><img src="https://images.unsplash.com/photo-1519238263530-99bdd11df2ea?w=400"><b>ملابس أطفال</b></button>
+  <button class="cat" onclick="setCategory('بناطيل')"><img src="https://images.unsplash.com/photo-1542272604-787c3835535d?w=400"><b>بناطيل</b></button>
+  <button class="cat" onclick="setCategory('أحذية')"><img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=400"><b>أحذية</b></button>
+  <button class="cat" onclick="setCategory('إكسسوارات')"><img src="https://images.unsplash.com/photo-1523170335258-f5ed11844a49?w=400"><b>إكسسوارات</b></button>
+ </div>
+</section>
+
+<section class="section" id="shop">
+ <div class="section-title">
+  <small>OUR COLLECTION</small>
+  <h2>اكتشف منتجاتنا</h2>
+  <p>اختار اللي يناسب ذوقك</p>
+ </div>
+ <div class="shop-toolbar">
+  <div class="filters" id="filters">
+   <button class="filter active" onclick="setCategory('الكل',this)">الكل</button>
+   <button class="filter" onclick="setCategory('رجالي',this)">رجالي</button>
+   <button class="filter" onclick="setCategory('حريمي',this)">حريمي</button>
+   <button class="filter" onclick="setCategory('أطفال',this)">أطفال</button>
+   <button class="filter" onclick="setCategory('بناطيل',this)">بناطيل</button>
+   <button class="filter" onclick="setCategory('تيشيرتات',this)">تيشيرتات</button>
+   <button class="filter" onclick="setCategory('قمصان',this)">قمصان</button>
+   <button class="filter" onclick="setCategory('هوديز',this)">هوديز</button>
+   <button class="filter" onclick="setCategory('فساتين',this)">فساتين</button>
+   <button class="filter" onclick="setCategory('أحذية',this)">أحذية</button>
+   <button class="filter" onclick="setCategory('إكسسوارات',this)">إكسسوارات</button>
+  </div>
+  <select class="sort" id="sort" onchange="renderProducts()">
+   <option value="default">ترتيب المنتجات</option>
+   <option value="low">السعر: من الأقل للأعلى</option>
+   <option value="high">السعر: من الأعلى للأقل</option>
+   <option value="name">الاسم</option>
+  </select>
+ </div>
+ <div class="products" id="products"></div>
+</section>
+
+<section class="banner" id="offers">
+ <div class="banner-box">
+  <small style="color:#d4bd8b">MODA SPECIAL</small>
+  <h2>ستايل جديد.. بداية جديدة</h2>
+  <p>اكتشف تشكيلتنا واختار القطع اللي تكمل إطلالتك.</p>
+  <button class="btn btn-gold" onclick="document.getElementById('shop').scrollIntoView({behavior:'smooth'})">تسوق المجموعة</button>
+ </div>
+</section>
+
+<section class="section" id="benefits">
+ <div class="section-title"><small>WHY MODA</small><h2>ليه تختار MODA؟</h2></div>
+ <div class="benefits">
+  <div class="benefit"><span>✨</span><strong>اختيارات متنوعة</strong><small>تشكيلة ملابس تناسب مختلف الأذواق</small></div>
+  <div class="benefit"><span>🚚</span><strong>توصيل داخل مصر</strong><small>توصيل إلى محافظتك وعنوانك</small></div>
+  <div class="benefit"><span>💬</span><strong>خدمة عملاء</strong><small>تواصل معنا عبر واتساب</small></div>
+ </div>
+</section>
+
+<footer id="footer">
+ <div class="footer-grid">
+  <div><h3 class="logo">MODA<span>.</span></h3><p>وجهتك لاختيار الملابس والأزياء. اكتشف مجموعتنا واختار أسلوبك الخاص.</p></div>
+  <div><h3>روابط مهمة</h3><a href="#shop">جميع المنتجات</a><a href="#categories">الأقسام</a><a href="#offers">العروض</a><a href="#" onclick="showPolicy()">سياسة الاستبدال</a></div>
+  <div><h3>تواصل معنا</h3><a href="https://wa.me/201508600710">واتساب المتجر</a><a href="#footer">خدمة العملاء</a><p>مصر 🇪🇬</p></div>
+ </div>
+ <div class="footer-bottom">© 2026 MODA STORE - جميع الحقوق محفوظة</div>
+</footer>
+
+<a class="whatsapp-float" href="https://wa.me/201508600710" target="_blank" aria-label="واتساب">☏</a>
+
+<div class="overlay" id="overlay" onclick="closeCart()"></div>
+<aside class="drawer" id="drawer">
+ <div class="drawer-head"><h3>🛍 سلة التسوق</h3><button class="close" onclick="closeCart()">×</button></div>
+ <div id="cartItems"></div>
+ <div class="cart-summary" id="cartSummary"></div>
+</aside>
+
+<div class="modal" id="productModal">
+ <div class="modal-box">
+  <button class="close modal-close" onclick="closeModal()">×</button>
+  <div id="quickContent"></div>
+ </div>
+</div>
+
+<div class="modal" id="checkoutModal">
+ <div class="modal-box">
+  <button class="close modal-close" onclick="closeCheckout()">×</button>
+  <h2>إتمام الطلب</h2>
+  <p style="color:#888;font-size:12px;margin:5px 0 20px">املأ بياناتك وسنجهز رسالة طلبك على واتساب.</p>
+  <form id="checkoutForm">
+   <div class="checkout-grid">
+    <div class="field"><label>الاسم بالكامل *</label><input id="customerName" required placeholder="اسمك بالكامل"></div>
+    <div class="field"><label>رقم الهاتف *</label><input id="customerPhone" required type="tel" placeholder="01xxxxxxxxx"></div>
+    <div class="field"><label>المحافظة *</label>
+     <select id="governorate" required>
+      <option value="">اختر المحافظة</option>
+      <option>القاهرة</option><option>الجيزة</option><option>القليوبية</option>
+      <option>الإسكندرية</option><option>البحيرة</option><option>مطروح</option>
+      <option>الدقهلية</option><option>الشرقية</option><option>الغربية</option>
+      <option>المنوفية</option><option>كفر الشيخ</option><option>دمياط</option>
+      <option>بورسعيد</option><option>الإسماعيلية</option><option>السويس</option>
+      <option>شمال سيناء</option><option>جنوب سيناء</option><option>بني سويف</option>
+      <option>الفيوم</option><option>المنيا</option><option>أسيوط</option>
+      <option>سوهاج</option><option>قنا</option><option>الأقصر</option>
+      <option>أسوان</option><option>الوادي الجديد</option><option>البحر الأحمر</option>
+     </select>
+    </div>
+    <div class="field"><label>المنطقة / المدينة *</label><input id="area" required placeholder="المنطقة والمدينة"></div>
+    <div class="field wide"><label>العنوان بالتفصيل *</label><input id="address" required placeholder="الشارع ورقم العقار والدور والشقة"></div>
+    <div class="field wide"><label>علامة مميزة أو ملاحظات</label><textarea id="notes" rows="3" placeholder="اختياري"></textarea></div>
+    <div class="field wide"><label>طريقة الدفع</label><select id="payment"><option>الدفع عند الاستلام</option></select></div>
+   </div>
+   <div id="checkoutTotal" style="padding:12px;background:#f7f6f2;border-radius:5px;font-weight:bold"></div>
+   <button type="submit" class="btn btn-gold full">تأكيد الطلب عبر واتساب</button>
+  </form>
+ </div>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+// ======================================
+// إعدادات المتجر - عدل البيانات من هنا
+// ======================================
+const STORE={
+ name:"MODA STORE",
+ whatsapp:"201508600710",
+ shippingNear:50,
+ shippingFar:75,
+ currency:"جنيه"
+};
+
+// ======================================
+// المنتجات - الأسعار بالجنيه المصري
+// أضف منتجاتك وعدل الصور والأسعار هنا
+// ======================================
+const productsData=[
+ {id:1,name:"تيشيرت رجالي Basic",category:"تيشيرتات",group:"رجالي",price:280,old:350,tag:"الأكثر مبيعاً",image:"https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?w=700",colors:["أسود","أبيض","رمادي"],sizes:["M","L","XL","XXL"]},
+ {id:2,name:"تيشيرت Oversize",category:"تيشيرتات",group:"رجالي",price:350,old:420,tag:"جديد",image:"https://images.unsplash.com/photo-1503341504253-dff4815485f1?w=700",colors:["أسود","أبيض","بيج"],sizes:["M","L","XL","XXL"]},
+ {id:3,name:"بنطلون جينز Slim Fit",category:"بناطيل",group:"رجالي",price:650,old:750,tag:"عرض",image:"https://images.unsplash.com/photo-1542272604-787c3835535d?w=700",colors:["أزرق","أسود"],sizes:["30","32","34","36","38"]},
+ {id:4,name:"بنطلون Cargo",category:"بناطيل",group:"رجالي",price:720,old:850,tag:"جديد",image:"https://images.unsplash.com/photo-1517438476312-10d79c077509?w=700",colors:["أسود","زيتي","بيج"],sizes:["30","32","34","36","38"]},
+ {id:5,name:"بنطلون Jogger",category:"بناطيل",group:"رجالي",price:490,old:590,tag:"",image:"https://images.unsplash.com/photo-1552902865-b72c031ac5ea?w=700",colors:["أسود","رمادي","كحلي"],sizes:["M","L","XL","XXL"]},
+ {id:6,name:"بنطلون Chino",category:"بناطيل",group:"رجالي",price:590,old:690,tag:"",image:"https://images.unsplash.com/photo-1473966968600-fa801b869a1a?w=700",colors:["بيج","أسود","كحلي"],sizes:["30","32","34","36"]},
+ {id:7,name:"قميص رجالي كلاسيك",category:"قمصان",group:"رجالي",price:520,old:620,tag:"",image:"https://images.unsplash.com/photo-1598033129183-c4f50c736f10?w=700",colors:["أبيض","أسود","أزرق"],sizes:["M","L","XL","XXL"]},
+ {id:8,name:"هودي شتوي",category:"هوديز",group:"رجالي",price:750,old:900,tag:"جديد",image:"https://images.unsplash.com/photo-1556821840-3a63f95609a7?w=700",colors:["أسود","رمادي","بيج"],sizes:["M","L","XL","XXL"]},
+ {id:9,name:"سويت شيرت",category:"هوديز",group:"رجالي",price:620,old:720,tag:"",image:"https://images.unsplash.com/photo-1578681994506-b8f463449011?w=700",colors:["أسود","أبيض","كحلي"],sizes:["M","L","XL"]},
+ {id:10,name:"جاكيت Casual",category:"جاكيتات",group:"رجالي",price:1100,old:1300,tag:"",image:"https://images.unsplash.com/photo-1551028719-00167b16eac5?w=700",colors:["أسود","بني"],sizes:["M","L","XL","XXL"]},
+ {id:11,name:"تيشيرت حريمي",category:"تيشيرتات",group:"حريمي",price:290,old:350,tag:"",image:"https://images.unsplash.com/photo-1503342217505-b0a15ec3261c?w=700",colors:["أبيض","أسود","وردي"],sizes:["S","M","L","XL"]},
+ {id:12,name:"بنطلون Wide Leg",category:"بناطيل",group:"حريمي",price:650,old:760,tag:"تريند",image:"https://images.unsplash.com/photo-1509551388413-e18d0ac5d495?w=700",colors:["أسود","أزرق","بيج"],sizes:["S","M","L","XL"]},
+ {id:13,name:"بنطلون Mom Fit",category:"بناطيل",group:"حريمي",price:620,old:720,tag:"",image:"https://images.unsplash.com/photo-1541099649105-f69ad21f3246?w=700",colors:["أزرق","أسود"],sizes:["S","M","L","XL"]},
+ {id:14,name:"فستان أنيق",category:"فساتين",group:"حريمي",price:850,old:990,tag:"جديد",image:"https://images.unsplash.com/photo-1595777457583-95e059d581b8?w=700",colors:["أسود","بيج","أخضر"],sizes:["S","M","L","XL"]},
+ {id:15,name:"عباية أنيقة",category:"عبايات",group:"حريمي",price:950,old:1100,tag:"",image:"https://images.unsplash.com/photo-1585487000160-6ebcfceb0d03?w=700",colors:["أسود","بني"],sizes:["M","L","XL","XXL"]},
+ {id:16,name:"طقم رياضي",category:"ملابس رياضية",group:"رجالي",price:890,old:1050,tag:"",image:"https://images.unsplash.com/photo-1517836357463-d25dfeac3438?w=700",colors:["أسود","رمادي","كحلي"],sizes:["M","L","XL","XXL"]},
+ {id:17,name:"شورت رياضي",category:"شورتات",group:"رجالي",price:320,old:390,tag:"",image:"https://images.unsplash.com/photo-1565693413579-8a9b1f0a7b4a?w=700",colors:["أسود","رمادي"],sizes:["M","L","XL"]},
+ {id:18,name:"حذاء رياضي",category:"أحذية",group:"رجالي",price:950,old:1150,tag:"",image:"https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=700",colors:["أبيض","أسود"],sizes:["40","41","42","43","44"]},
+ {id:19,name:"ساعة كلاسيك",category:"إكسسوارات",group:"رجالي",price:680,old:800,tag:"",image:"https://images.unsplash.com/photo-1523170335258-f5ed11844a49?w=700",colors:["فضي","أسود"],sizes:["مقاس واحد"]},
+ {id:20,name:"حقيبة حريمي",category:"إكسسوارات",group:"حريمي",price:590,old:720,tag:"",image:"https://images.unsplash.com/photo-1584917865442-de89df76afd3?w=700",colors:["أسود","بني","بيج"],sizes:["مقاس واحد"]},
+ {id:21,name:"تيشيرت أطفال",category:"تيشيرتات",group:"أطفال",price:220,old:270,tag:"",image:"https://images.unsplash.com/photo-1519238263530-99bdd11df2ea?w=700",colors:["أبيض","أزرق","أحمر"],sizes:["4","6","8","10","12"]},
+ {id:22,name:"بنطلون أطفال",category:"بناطيل",group:"أطفال",price:350,old:420,tag:"",image:"https://images.unsplash.com/photo-1519457431-44ccd64a579b?w=700",colors:["أزرق","أسود"],sizes:["4","6","8","10","12"]},
+ {id:23,name:"قميص حريمي",category:"قمصان",group:"حريمي",price:490,old:580,tag:"",image:"https://images.unsplash.com/photo-1598554747436-c9293d6a588f?w=700",colors:["أبيض","بيج","أزرق"],sizes:["S","M","L","XL"]},
+ {id:24,name:"جاكيت حريمي",category:"جاكيتات",group:"حريمي",price:1050,old:1250,tag:"",image:"https://images.unsplash.com/photo-1548624149-f2c1a7f1c8c9?w=700",colors:["أسود","بني"],sizes:["S","M","L","XL"]}
+];
+
+// ======================================
+// إدارة المتجر
+// ======================================
+let cart=JSON.parse(localStorage.getItem("moda_cart")||"[]");
+let favorites=JSON.parse(localStorage.getItem("moda_favs")||"[]");
+let currentCategory="الكل";
+let favoritesOnly=false;
+let selectedProduct=null;
+let selectedColor="";
+let selectedSize="";
+
+const money=n=>Number(n).toLocaleString("en-US")+" ج.م";
+const save=()=>{
+ localStorage.setItem("moda_cart",JSON.stringify(cart));
+ localStorage.setItem("moda_favs",JSON.stringify(favorites));
+ updateCount();
+};
+function toast(msg){
+ const el=document.getElementById("toast");
+ el.textContent=msg;el.classList.add("show");
+ clearTimeout(window.toastTimer);
+ window.toastTimer=setTimeout(()=>el.classList.remove("show"),2300);
+}
+function updateCount(){
+ document.getElementById("cartCount").textContent=cart.reduce((a,b)=>a+b.qty,0);
+}
+function setCategory(cat,btn){
+ currentCategory=cat;favoritesOnly=false;
+ document.querySelectorAll(".filter").forEach(x=>x.classList.remove("active"));
+ if(btn)btn.classList.add("active");
+ renderProducts();
+ document.getElementById("shop").scrollIntoView({behavior:"smooth"});
+}
+function showFavorites(){
+ favoritesOnly=true;currentCategory="الكل";renderProducts();
+ document.getElementById("shop").scrollIntoView({behavior:"smooth"});
+}
+function renderProducts(){
+ const query=document.getElementById("search").value.trim().toLowerCase();
+ let list=productsData.filter(p=>{
+  const matchCat=currentCategory==="الكل"||p.category===currentCategory||p.group===currentCategory;
+  const matchText=(p.name+" "+p.category+" "+p.group).toLowerCase().includes(query);
+  const matchFav=!favoritesOnly||favorites.includes(p.id);
+  return matchCat&&matchText&&matchFav;
+ });
+ const sort=document.getElementById("sort").value;
+ if(sort==="low")list.sort((a,b)=>a.price-b.price);
+ if(sort==="high")list.sort((a,b)=>b.price-a.price);
+ if(sort==="name")list.sort((a,b)=>a.name.localeCompare(b.name,"ar"));
+ const box=document.getElementById("products");
+ if(!list.length){box.innerHTML='<div class="no-results">لا توجد منتجات مطابقة لبحثك حالياً.</div>';return}
+ box.innerHTML=list.map(p=>`
+ <article class="product">
+  <div class="product-img" onclick="openProduct(${p.id})">
+   <img src="${p.image}" alt="${p.name}" loading="lazy">
+   ${p.tag?`<span class="tag">${p.tag}</span>`:""}
+   <button class="heart ${favorites.includes(p.id)?"active":""}" onclick="event.stopPropagation();toggleFav(${p.id})">${favorites.includes(p.id)?"♥":"♡"}</button>
+  </div>
+  <div class="product-info">
+   <small>${p.group} / ${p.category}</small>
+   <h3>${p.name}</h3>
+   <span class="price">${money(p.price)}</span>
+   ${p.old?`<span class="old-price">${money(p.old)}</span>`:""}
+   <button class="add-btn" onclick="openProduct(${p.id})">اختار المقاس واللون +</button>
+  </div>
+ </article>`).join("");
+}
+function toggleFav(id){
+ favorites=favorites.includes(id)?favorites.filter(x=>x!==id):[...favorites,id];
+ save();renderProducts();toast("تم تحديث المفضلة");
+}
+function openProduct(id){
+ selectedProduct=productsData.find(p=>p.id===id);
+ selectedColor=selectedProduct.colors[0];
+ selectedSize=selectedProduct.sizes[0];
+ const p=selectedProduct;
+ document.getElementById("quickContent").innerHTML=`
+ <div class="quick-layout">
+  <img src="${p.image}" alt="${p.name}">
+  <div>
+   <small style="color:#a58a55">${p.group} / ${p.category}</small>
+   <h2>${p.name}</h2>
+   <div class="price">${money(p.price)} ${p.old?`<span class="old-price">${money(p.old)}</span>`:""}</div>
+   <p>اختار اللون والمقاس المناسب قبل إضافة المنتج إلى سلة التسوق.</p>
+   <div class="field"><label>اللون</label><div class="color-options">${p.colors.map((c,i)=>`<button class="option ${i===0?"selected":""}" onclick="chooseColor('${c}',this)">${c}</button>`).join("")}</div></div>
+   <div class="field"><label>المقاس</label><div class="size-options">${p.sizes.map((s,i)=>`<button class="option ${i===0?"selected":""}" onclick="chooseSize('${s}',this)">${s}</button>`).join("")}</div></div>
+   <div class="field"><label>الكمية</label><input type="number" id="productQty" value="1" min="1" max="20"></div>
+   <button class="btn btn-gold full" onclick="addToCart()">إضافة إلى السلة</button>
+  </div>
+ </div>`;
+ document.getElementById("productModal").classList.add("show");
+}
+function chooseColor(value,el){
+ selectedColor=value;
+ el.parentElement.querySelectorAll(".option").forEach(x=>x.classList.remove("selected"));
+ el.classList.add("selected");
+}
+function chooseSize(value,el){
+ selectedSize=value;
+ el.parentElement.querySelectorAll(".option").forEach(x=>x.classList.remove("selected"));
+ el.classList.add("selected");
+}
+function closeModal(){document.getElementById("productModal").classList.remove("show")}
+function addToCart(){
+ const qty=Math.max(1,Math.min(20,Number(document.getElementById("productQty").value)||1));
+ const key=selectedProduct.id+"-"+selectedColor+"-"+selectedSize;
+ const found=cart.find(x=>x.key===key);
+ if(found)found.qty+=qty;
+ else cart.push({key,id:selectedProduct.id,color:selectedColor,size:selectedSize,qty});
+ save();closeModal();toast("تمت إضافة المنتج إلى السلة ✓");
+}
+function openCart(){
+ document.getElementById("overlay").classList.add("show");
+ document.getElementById("drawer").classList.add("show");
+ renderCart();
+}
+function closeCart(){
+ document.getElementById("overlay").classList.remove("show");
+ document.getElementById("drawer").classList.remove("show");
+}
+function cartSubtotal(){
+ return cart.reduce((sum,item)=>{
+  const p=productsData.find(x=>x.id===item.id);
+  return sum+(p?p.price*item.qty:0);
+ },0);
+}
+function renderCart(){
+ const box=document.getElementById("cartItems");
+ const summary=document.getElementById("cartSummary");
+ if(!cart.length){
+  box.innerHTML='<div class="empty">🛍<h3>السلة فارغة</h3><p>ابدأ التسوق وأضف منتجاتك المفضلة.</p></div>';
+  summary.innerHTML="";return;
+ }
+ box.innerHTML=cart.map(item=>{
+  const p=productsData.find(x=>x.id===item.id);
+  if(!p)return "";
+  return `<div class="cart-item">
+   <img src="${p.image}" alt="">
+   <div class="cart-details">
+    <h4>${p.name}</h4>
+    <p>اللون: ${item.color} | المقاس: ${item.size}</p>
+    <b>${money(p.price)}</b>
+    <div class="qty">
+     <button onclick="changeQty('${item.key}',-1)">−</button><span>${item.qty}</span>
+     <button onclick="changeQty('${item.key}',1)">+</button>
+    </div>
+    <button class="remove" onclick="removeItem('${item.key}')">حذف المنتج</button>
+   </div>
+  </div>`;
+ }).join("");
+ summary.innerHTML=`
+  <div class="summary-line"><span>عدد القطع</span><b>${cart.reduce((a,b)=>a+b.qty,0)}</b></div>
+  <div class="summary-line"><span>إجمالي المنتجات</span><b>${money(cartSubtotal())}</b></div>
+  <div class="summary-line"><span>الشحن</span><span>يحسب حسب المحافظة</span></div>
+  <div class="summary-line total"><span>الإجمالي قبل الشحن</span><span>${money(cartSubtotal())}</span></div>
+  <button class="btn btn-gold full" onclick="startCheckout()">إتمام الطلب ←</button>
+  <button class="btn full" onclick="closeCart();document.getElementById('shop').scrollIntoView({behavior:'smooth'})">متابعة التسوق</button>`;
+}
+function changeQty(key,delta){
+ const item=cart.find(x=>x.key===key);
+ if(!item)return;
+ item.qty=Math.max(1,Math.min(20,item.qty+delta));
+ save();renderCart();
+}
+function removeItem(key){
+ cart=cart.filter(x=>x.key!==key);save();renderCart();toast("تم حذف المنتج");
+}
+function startCheckout(){
+ if(!cart.length){toast("السلة فارغة");return}
+ closeCart();
+ document.getElementById("checkoutTotal").textContent="إجمالي المنتجات: "+money(cartSubtotal())+" + الشحن حسب المحافظة";
+ document.getElementById("checkoutModal").classList.add("show");
+}
+function closeCheckout(){document.getElementById("checkoutModal").classList.remove("show")}
+document.getElementById("governorate").addEventListener("change",()=>{
+ const gov=document.getElementById("governorate").value;
+ const shipping=["القاهرة","الجيزة"].includes(gov)?STORE.shippingNear:STORE.shippingFar;
+ document.getElementById("checkoutTotal").textContent=
+ "المنتجات: "+money(cartSubtotal())+" | الشحن: "+money(shipping)+" | الإجمالي: "+money(cartSubtotal()+shipping);
+});
+document.getElementById("checkoutForm").addEventListener("submit",function(e){
+ e.preventDefault();
+ if(!cart.length){toast("السلة فارغة");closeCheckout();return}
+ const name=document.getElementById("customerName").value.trim();
+ const phone=document.getElementById("customerPhone").value.trim();
+ const gov=document.getElementById("governorate").value;
+ const area=document.getElementById("area").value.trim();
+ const address=document.getElementById("address").value.trim();
+ const notes=document.getElementById("notes").value.trim();
+ const payment=document.getElementById("payment").value;
+ if(!/^01[0125][0-9]{8}$/.test(phone)){
+  alert("من فضلك اكتب رقم موبايل مصري صحيح مكون من 11 رقم.");return;
+ }
+ const shipping=["القاهرة","الجيزة"].includes(gov)?STORE.shippingNear:STORE.shippingFar;
+ const subtotal=cartSubtotal();
+ const total=subtotal+shipping;
+ let message=`طلب جديد من ${STORE.name}\n\n`;
+ message+=`الاسم: ${name}\nالهاتف: ${phone}\nالمحافظة: ${gov}\nالمنطقة: ${area}\nالعنوان: ${address}\n`;
+ message+=`ملاحظات: ${notes||"لا يوجد"}\nطريقة الدفع: ${payment}\n\n`;
+ message+="المنتجات:\n";
+ cart.forEach((item,i)=>{
+  const p=productsData.find(x=>x.id===item.id);
+  message+=`${i+1}- ${p.name}\nاللون: ${item.color} | المقاس: ${item.size} | الكمية: ${item.qty}\nالسعر: ${money(p.price*item.qty)}\n\n`;
+ });
+ message+=`إجمالي المنتجات: ${money(subtotal)}\nالشحن: ${money(shipping)}\nالإجمالي النهائي: ${money(total)}`;
+ const url="https://wa.me/"+STORE.whatsapp+"?text="+encodeURIComponent(message);
+ window.open(url,"_blank");
+});
+function showPolicy(){
+ alert("سياسة الاستبدال: يرجى التواصل مع خدمة العملاء عبر واتساب لمعرفة شروط ومدة الاستبدال المتاحة. يجب تحديد السياسة النهائية للمتجر قبل استقبال الطلبات.");
+}
+document.getElementById("search").addEventListener("input",()=>{
+ favoritesOnly=false;renderProducts();
+});
+document.getElementById("productModal").addEventListener("click",e=>{
+ if(e.target.id==="productModal")closeModal();
+});
+document.getElementById("checkoutModal").addEventListener("click",e=>{
+ if(e.target.id==="checkoutModal")closeCheckout();
+});
+renderProducts();
+updateCount();
+</script>
+</body>
+</html>
